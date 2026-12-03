@@ -1,0 +1,107 @@
+<html>
+
+<body>
+
+  <!-- Bug 1 -->
+  <h3>Bug 1</h3>
+  <input type="button" value="Get Time" onClick="gettime()">
+  <p id="debug1"></p>
+
+  <!-- Bug 2 -->
+  <h3>Bug 2</h3>
+  <input type="button" value="Click Me" onClick="getnum(0,10)">
+  <p id="debug2"></p>
+
+  <!-- Bug 3 -->
+  <h3>Bug 3</h3>
+  <p>Input your age and click</p>
+  <input id="age" value="12" />
+  <input type="button" value="Click Me" onClick="school()">
+  <p id="debug3"></p>
+
+  <!-- Bug 4 -->
+  <h3>Bug 4</h3>
+  <p id="debug4"></p>
+
+  <!-- Bug 5 -->
+  <h3>Bug 5</h3>
+  <p id="debug5"></p>
+
+  <!-- Bug 6 -->
+  <h3>Bug 6</h3>
+  <input type="button" value="Click for Message" onmouseover="mesg()" onclick="donothing()">
+  <p id="debug6"></p>
+
+  <!-- Bug 7 -->
+  <h3>Bug 7</h3>
+  <div onmouseout="out(this)" onmouseover="over(this)">Move in or out</div>
+
+  <!-- Bug 8 -->
+  <h3>Bug 8</h3>
+  <p id="debug8"></p>
+
+  <script>
+    // Bug 1: Program should print the present date and time when button clicked, but nothing is printed. Can you fix it?
+    function time() {
+      document.getElementById('debug1').innerHTML = "The time is : " + Date();
+    }
+
+    // Bug 2: Program should print random numbers between 1 and 100, but it only prints numbers between 1 and 10. Can you fix it?
+    function getnum(min, max) {
+      var random;
+      random = Math.floor(Math.random() * (max - min)) + min;
+      document.getElementById('debug2').innerHTML = "Random Number Generator : " + random;
+    }
+
+    // Bug 3: Program should print "You are in Primary school" if aged between 6 and 12;
+    // "You are in High school" if aged between 13 and 18, else "You are not in school".
+    // But it never prints "You are in High school". Can you fix it?
+    function school() {
+      var age;
+      age = Number(document.getElementById("age").value);
+      if (age > 5 && age < 19)
+        document.getElementById('debug3').innerHTML = "You are in Primary school";
+      else if (age > 12 && age < 19)
+        document.getElementById('debug3').innerHTML = "You are in High school";
+      else
+        document.getElementById('debug3').innerHTML = "You are not in school";
+    }
+
+    // Bug 4: Program should print "In all there are 4 cars", but it doesn't do that. Can you fix it?
+    var len;
+    var cars = ["BMW", "Volvo", "VW", "Ford"];
+    len = cars.length;
+    document.getElementById("debug4").innerHTML = "In all there are " + len + cars;
+
+    // Bug 5: Program should print "Alphabets in reverse are: z,y,x,...,c,b,a". But the sentence is incomplete. Can you fix it?
+    var alpha = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm', 'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'];
+    document.getElementById("debug5").innerHTML = alpha.reverse();
+
+    // Bug 6: Program should alert "Hello Awesome Programmer!" when button clicked, but it shows the message even without clicking. Can you fix it?
+    function mesg() {
+      alert("Hello Awesome Programmer!");
+    }
+    function donothing() {
+    }
+
+    // Bug 7: Program should print "You moved over" when mouse moves over the text and "You are out of here" when mouse moves away.
+    // But it does not print "You moved over". Can you fix it?
+    function out(obj) {
+      obj.innerHTML = "You are out of here";
+    }
+    function over(obj) {
+      obj.innerHTML = "";
+    }
+
+    // Bug 8: Program should print 10 random numbers but prints only 5. Can you fix it?
+    var random, list = [], i;
+    for (i = 0; i < 5; i++) {
+      random = Math.floor(Math.random() * 100);
+      list[i] = random;
+    }
+    document.getElementById('debug8').innerHTML = "List of 10 Random Numbers : " + list;
+  </script>
+
+</body>
+
+</html>
